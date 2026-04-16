@@ -1,3 +1,26 @@
 spring:
   application:
     name: Implementacion
+
+  # --- CONFIGURACION DE BASE DE DATOS ---
+  datasource:
+    url: jdbc:h2:mem:imagedb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  # --- CONFIGURACION DE SPRING AI PARA STABILITY AI (IMAGENES) ---
+  ai:
+    stabilityai:
+      api-key: sk-Vcogn8EuUGrELqZt3Jv5KT39ijiG1fESlAlgRDrhLr3Wgh7s
+      image:
+        options:
+          model: stable-diffusion-xl-1024-v1-0
+          width: 1024
+          height: 1024
+          samples: 1
