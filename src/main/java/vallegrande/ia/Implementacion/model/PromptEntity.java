@@ -1,23 +1,18 @@
 package vallegrande.ia.Implementacion.model;
 
-import jakarta.persistence.*;
 import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
 
 @Data
-@Entity
-@Table(name = "image_generations")
+@Document(collection = "image_generations")
 public class PromptEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
-    @Column(columnDefinition = "TEXT", nullable = false)
     private String prompt;
-
-    @Column(columnDefinition = "TEXT", nullable = false)
     private String response;
-
     private LocalDateTime createdAt = LocalDateTime.now();
 }

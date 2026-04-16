@@ -2,17 +2,10 @@ spring:
   application:
     name: Implementacion
 
-  # --- CONFIGURACION DE BASE DE DATOS ---
-  datasource:
-    url: jdbc:h2:mem:imagedb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driverClassName: org.h2.Driver
-    username: sa
-    password: password
-  jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
-    hibernate:
-      ddl-auto: update
-    show-sql: true
+  # --- CONFIGURACION DE MONGODB (ATLAS) ---
+  data:
+    mongodb:
+      uri: mongodb+srv://elserlazaro_db_user:O5Cdhy3pKUgcMTZ6@46-manuel-lazaro.m8jna5z.mongodb.net/46_manuel_lazaro?retryWrites=true&w=majority
 
   # --- CONFIGURACION DE SPRING AI PARA STABILITY AI (IMAGENES) ---
   ai:
