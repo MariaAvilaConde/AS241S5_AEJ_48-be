@@ -2,10 +2,26 @@ spring:
   application:
     name: Implementacion
 
-  # --- CONFIGURACION DE MONGODB (ATLAS) ---
-  data:
-    mongodb:
-      uri: mongodb+srv://elserlazaro_db_user:O5Cdhy3pKUgcMTZ6@46-manuel-lazaro.m8jna5z.mongodb.net/46_manuel_lazaro?retryWrites=true&w=majority
+  # --- CONFIGURACION DE POSTGRESQL (NEON) ---
+  datasource:
+    url: jdbc:postgresql://ep-muddy-hill-anqdna3j-pooler.c-6.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+    username: neondb_owner
+    password: npg_iYz9CwKhx4MB
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        physical_naming_strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
 
   # --- CONFIGURACION DE SPRING AI PARA STABILITY AI (IMAGENES) ---
   ai:

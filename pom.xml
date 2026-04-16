@@ -18,7 +18,7 @@
 	
 	<properties>
 		<!-- Por favor, recordá que debés correr esto con JAVA_HOME configurado en Java 21 -->
-		<java.version>21</java.version>
+		<java.version>17</java.version>
 		<lombok.version>1.18.36</lombok.version>
 	</properties>
 
@@ -52,10 +52,15 @@
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
-		<!-- 2. MongoDB para persistencia NoSQL -->
+		<!-- 2. JPA + PostgreSQL para persistencia -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-mongodb</artifactId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
 		</dependency>
 
 		<!-- 3. Integración .env -->
